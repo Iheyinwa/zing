@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --indigo: #4b0082;
+  --teal: #008080;
+  --mustard: #ffdb58;
+  --softpeach: #ffdab9;
+  --seasalt: #f8f8f8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-super-bubble);
+  --color-indigo: var(--indigo);
+  --color-teal: var(--teal);
+  --color-mustard: var(--mustard);
+  --color-softpeach: var(--softpeach);
+  --color-seasalt: var(--seasalt);
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes shootArrow {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(12px, -12px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Only animate on hover */
+.button-group:hover .arrow {
+  animation: shootArrow 0.6s ease-out infinite;
+}
